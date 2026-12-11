@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { SITE, SEED, GALLERY } from "@/lib/data";
-import { LOGO } from "@/lib/images";
+import { LOGO, LOGO_GOLD } from "@/lib/images";
 
 const DEMO_EMAIL = "admin@aphrolodge.com";
 const DEMO_PASS = "aphro2026";
@@ -102,7 +102,7 @@ export default function Admin() {
     <div className="admin-shell">
       <aside className="admin-side">
         <div className="brand">
-          <span className="logo-badge"><img src={LOGO} alt="Aphro Lodge logo" /></span>
+          <span className="logo-badge" style={{ background: "transparent" }}><img src={LOGO_GOLD} alt="Aphro Lodge logo" style={{ objectFit: "contain" }} /></span>
           <span><b>Aphro Lodge</b><span>Admin dashboard</span></span>
         </div>
         {SECTIONS.map((s) => (

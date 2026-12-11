@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE, waLink } from "@/lib/data";
-import { LOGO } from "@/lib/images";
+import { LOGO_GOLD } from "@/lib/images";
 
 export default function Footer() {
   return (
@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="footer-brand">
-              <span className="logo-badge"><img src={LOGO} alt="Aphro Lodge logo" /></span>
+              <span className="logo-badge" style={{ background: "transparent" }}><img src={LOGO_GOLD} alt="Aphro Lodge logo" style={{ objectFit: "contain" }} /></span>
               <span>
                 <span className="brand-name" style={{ color: "#fff" }}>Aphro Lodge</span>
                 <span className="brand-sub" style={{ display: "block" }}>&amp; Events Center</span>
