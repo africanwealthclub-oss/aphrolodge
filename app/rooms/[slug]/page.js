@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE, ROOMS, waLink } from "@/lib/data";
-import Art from "@/components/Art";
+import { SITE, ROOMS, PHOTOS, waLink } from "@/lib/data";
+import Photo from "@/components/Photo";
 
 export function generateStaticParams() {
   return ROOMS.map((r) => ({ slug: r.slug }));
@@ -24,10 +24,10 @@ export default async function RoomDetail({ params }) {
       <section className="block">
         <div className="wrap split" style={{ alignItems: "start" }}>
           <div>
-            <Art tone={room.tone} label={room.name} note="Sample image — your room photos go here" tall />
+            <Photo src={room.img} alt={room.name} tall />
             <div className="grid grid-2" style={{ marginTop: 18 }}>
-              <Art tone="blue" label="Washroom" note="Sample image" />
-              <Art tone="gold" label="Lounge corner" note="Sample image" />
+              <Photo src={PHOTOS.washroom} alt="Private washroom" />
+              <Photo src={PHOTOS.lounge} alt="Lounge corner" />
             </div>
           </div>
           <div className="form-card">
@@ -66,7 +66,7 @@ export default async function RoomDetail({ params }) {
           <div className="grid grid-3">
             {others.map((r) => (
               <article className="card" key={r.slug}>
-                <Art tone={r.tone} label={r.name} note="Sample image" />
+                <Photo src={r.img} alt={r.name} />
                 <div className="card-body">
                   <h3>{r.name}</h3>
                   <p>{r.tagline} · {r.bed}</p>

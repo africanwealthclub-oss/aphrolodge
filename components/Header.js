@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { SITE, waLink } from "@/lib/data";
-import { LOGO } from "@/lib/images";
+import { LOGO_HEADER } from "@/lib/images";
 
 const LINKS = [
   ["/", "Home"],
@@ -19,11 +19,7 @@ export default function Header() {
     <header className="site-header">
       <div className="header-in">
         <Link href="/" style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <span className="logo-badge"><img src={LOGO} alt="Aphro Lodge logo" /></span>
-          <span>
-            <span className="brand-name">Aphro Lodge</span>
-            <span className="brand-sub" style={{ display: "block" }}>&amp; Events Center</span>
-          </span>
+          <img className="header-logo" src={LOGO_HEADER} alt="Aphro Lodge & Events Center" />
         </Link>
         <nav className="main-nav">
           {LINKS.map(([href, label]) => (

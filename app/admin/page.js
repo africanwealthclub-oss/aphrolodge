@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { SITE, SEED, GALLERY } from "@/lib/data";
-import { LOGO, LOGO_GOLD } from "@/lib/images";
+import { LOGO_PRIMARY, LOGO_ON_NAVY } from "@/lib/images";
 
 const DEMO_EMAIL = "admin@aphrolodge.com";
 const DEMO_PASS = "aphro2026";
@@ -72,7 +72,7 @@ export default function Admin() {
     return (
       <div className="login-wrap">
         <form className="login-card" onSubmit={login}>
-          <span className="logo-badge"><img src={LOGO} alt="Aphro Lodge logo" /></span>
+          <img className="login-logo" src={LOGO_PRIMARY} alt="Aphro Lodge & Events Center" />
           <h1>Aphro Lodge Admin</h1>
           <p>Demo dashboard — sign-in details are pre-filled.</p>
           <div className="field">
@@ -102,8 +102,7 @@ export default function Admin() {
     <div className="admin-shell">
       <aside className="admin-side">
         <div className="brand">
-          <span className="logo-badge" style={{ background: "transparent" }}><img src={LOGO_GOLD} alt="Aphro Lodge logo" style={{ objectFit: "contain" }} /></span>
-          <span><b>Aphro Lodge</b><span>Admin dashboard</span></span>
+          <span><img className="side-logo" src={LOGO_ON_NAVY} alt="Aphro Lodge & Events Center" /><span>Admin dashboard</span></span>
         </div>
         {SECTIONS.map((s) => (
           <button key={s.id} className={`side-link${section === s.id ? " active" : ""}`} onClick={() => go(s.id)}>
@@ -227,20 +226,13 @@ export default function Admin() {
           <div className="panel">
             <h2>Gallery photos</h2>
             <p style={{ color: "var(--muted)", marginBottom: 16 }}>
-              These show on the public gallery page. Sample panels are placeholders — swap in your
+              These show on the public gallery page. Sample photos are placeholders — swap in your
               real room and event photos at handover.
             </p>
             <div className="grid grid-3">
               {GALLERY.map((g) => (
                 <figure className="gal-item" key={g.title}>
-                  {g.kind === "real" ? (
-                    <img src={g.src} alt={g.title} style={{ height: 170 }} />
-                  ) : (
-                    <div className={`art art-${g.tone}`} style={{ minHeight: 170 }}>
-                      <span className="art-mark">AL</span>
-                      <span><span className="art-label">{g.title}</span><span className="art-note">Sample image</span></span>
-                    </div>
-                  )}
+                  <img src={g.src} alt={g.title} className={g.kind === "logo" ? "gal-logo" : undefined} style={{ height: 170 }} loading="lazy" />
                   <figcaption className="gal-cap"><b>{g.title}</b><span>{g.note}</span></figcaption>
                 </figure>
               ))}

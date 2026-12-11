@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE, waLink } from "@/lib/data";
-import { FLYER } from "@/lib/images";
+import { BUILDING } from "@/lib/images";
 
 export const metadata = { title: "About — Aphro Lodge & Events Center, Sowutuom Accra" };
 
@@ -28,7 +28,7 @@ export default function About() {
               and 24/7 access come as standard.
             </p>
             <p style={{ color: "var(--muted)", fontSize: "1.05rem", marginTop: 14 }}>
-              Beyond the rooms, our events centre hosts weddings, parties and mini conferences,
+              Beyond the rooms, our restaurant serves delicious meals, our events centre hosts weddings, parties and mini conferences,
               and we run hands-on cake, sugarcraft and catering training for people building
               skills and businesses of their own.
             </p>
@@ -43,7 +43,7 @@ export default function About() {
               <Link className="btn btn-ghost" href="/rooms">See our rooms</Link>
             </div>
           </div>
-          <img className="flyer" src={FLYER} alt="Aphro Lodge building at Sowutuom Hills" />
+          <img className="building-img" src={BUILDING} alt="Aphro Lodge building at Sowutuom Hills" />
         </div>
       </section>
     </>

@@ -1,5 +1,5 @@
 import { SITE, EVENTS, waLink } from "@/lib/data";
-import Art from "@/components/Art";
+import Photo from "@/components/Photo";
 
 export const metadata = { title: "Events & Training — Aphro Lodge & Events Center, Sowutuom Accra" };
 
@@ -21,7 +21,7 @@ export default function Events() {
           <div className="grid grid-3">
             {EVENTS.map((e) => (
               <article className="card" key={e.slug}>
-                <Art tone={e.tone} label={e.name} note="Sample image" tall />
+                <Photo src={e.img} alt={e.name} tall />
                 <div className="card-body">
                   <h3>{e.name}</h3>
                   <p>{e.text}</p>

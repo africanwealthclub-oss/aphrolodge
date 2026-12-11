@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { SITE, ROOMS, waLink } from "@/lib/data";
-import { FLYER } from "@/lib/images";
+import { BUILDING } from "@/lib/images";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -109,6 +109,16 @@ export default function Contact() {
               </div>
             </div>
             <div className="contact-row">
+              <span className="ic">✉️</span>
+              <div>
+                <b>Email us</b>
+                <p>Prefer email? Write to us and we will reply with availability and rates.</p>
+                <p style={{ marginTop: 8 }}>
+                  <a className="btn btn-ghost" style={{ padding: ".55rem 1.1rem" }} href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </p>
+              </div>
+            </div>
+            <div className="contact-row">
               <span className="ic">📍</span>
               <div>
                 <b>Find us</b>
@@ -128,7 +138,7 @@ export default function Contact() {
                 </p>
               </div>
             </div>
-            <img src={FLYER} alt="Aphro Lodge building" style={{ borderRadius: "var(--radius)", boxShadow: "var(--shadow)" }} />
+            <img src={BUILDING} alt="Aphro Lodge building" style={{ borderRadius: "var(--radius)", boxShadow: "var(--shadow)" }} />
           </div>
         </div>
       </section>

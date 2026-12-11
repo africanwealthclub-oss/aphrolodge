@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE, ROOMS, waLink } from "@/lib/data";
-import Art from "@/components/Art";
+import Photo from "@/components/Photo";
 
 export const metadata = { title: "Rooms — Aphro Lodge & Events Center, Sowutuom Accra" };
 
@@ -23,7 +23,7 @@ export default function Rooms() {
           <div className="grid grid-2">
             {ROOMS.map((r) => (
               <article className="card" key={r.slug}>
-                <Art tone={r.tone} label={r.name} note="Sample image — room photos coming soon" tall />
+                <Photo src={r.img} alt={r.name} tall />
                 <div className="card-body">
                   <span className="tag">{r.tagline}</span>
                   <h3>{r.name}</h3>

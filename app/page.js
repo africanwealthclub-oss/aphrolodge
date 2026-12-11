@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { SITE, ROOMS, AMENITIES, EVENTS, waLink } from "@/lib/data";
-import Art from "@/components/Art";
-import { FLYER } from "@/lib/images";
+import Photo from "@/components/Photo";
+import { BUILDING } from "@/lib/images";
 import Icon from "@/components/Icons";
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <img className="hero-img" src={FLYER} alt="Aphro Lodge building at Sowutuom Hills, Accra" />
-        <div className="hero-shade" />
         <div className="hero-in">
+          <div>
           <span className="eyebrow">Sowutuom Hills · Accra</span>
           <h1>Your Comfort, <em>Our Priority</em></h1>
           <p className="lead">
@@ -29,6 +28,11 @@ export default function Home() {
             <span className="hero-fact">Near <b>Heavenly Church</b>, Sowutuom</span>
             <span className="hero-fact">Free <b>Wi-Fi</b> &amp; parking</span>
           </div>
+          </div>
+          <figure className="hero-photo">
+            <img src={BUILDING} alt="Aphro Lodge building at Sowutuom Hills, Accra" />
+            <figcaption>Aphro Lodge &amp; Events Center — Sowutuom Hills, Accra</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -48,14 +52,14 @@ export default function Home() {
               <li>Four room types, from Semi Standard to Executive</li>
               <li>Published nightly rates from {SITE.rateFrom} — enquire for your dates</li>
               <li>Events centre for weddings, parties and mini conferences</li>
-              <li>Cake, sugarcraft and catering training on site</li>
+              <li>Restaurant serving delicious meals, plus cake, sugarcraft and catering training on site</li>
             </ul>
             <div style={{ marginTop: 26, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link className="btn btn-navy" href="/about">About the lodge</Link>
               <Link className="btn btn-ghost" href="/events">Plan an event</Link>
             </div>
           </div>
-          <img className="flyer" src={FLYER} alt="Aphro Lodge building, Sowutuom Hills" />
+          <Photo src={ROOMS[1].img} alt="Comfortable guest room with sofa" tall />
         </div>
       </section>
 
@@ -72,7 +76,7 @@ export default function Home() {
           <div className="grid grid-4">
             {ROOMS.map((r) => (
               <article className="card" key={r.slug}>
-                <Art tone={r.tone} label={r.name} note="Sample image" />
+                <Photo src={r.img} alt={r.name} />
                 <div className="card-body">
                   <span className="tag">{r.tagline}</span>
                   <h3>{r.name}</h3>
@@ -126,7 +130,7 @@ export default function Home() {
           <div className="grid grid-3">
             {EVENTS.slice(0, 3).map((e) => (
               <article className="card" key={e.slug}>
-                <Art tone={e.tone} label={e.name} note="Sample image" />
+                <Photo src={e.img} alt={e.name} />
                 <div className="card-body">
                   <h3>{e.name}</h3>
                   <p>{e.text}</p>

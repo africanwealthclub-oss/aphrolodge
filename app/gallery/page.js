@@ -1,5 +1,4 @@
 import { GALLERY, waLink } from "@/lib/data";
-import Art from "@/components/Art";
 
 export const metadata = { title: "Gallery — Aphro Lodge & Events Center, Sowutuom Accra" };
 
@@ -18,11 +17,7 @@ export default function Gallery() {
           <div className="grid grid-3">
             {GALLERY.map((g) => (
               <figure className="gal-item" key={g.title}>
-                {g.kind === "real" ? (
-                  <img src={g.src} alt={g.title} />
-                ) : (
-                  <Art tone={g.tone} label={g.title} note="Sample image" />
-                )}
+                <img src={g.src} alt={g.title} className={g.kind === "logo" ? "gal-logo" : undefined} loading="lazy" />
                 <figcaption className="gal-cap">
                   <b>{g.title}</b>
                   <span>{g.note}</span>
